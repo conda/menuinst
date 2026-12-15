@@ -25,7 +25,7 @@ repos:
         exclude: ^(menuinst|tests)/_legacy/.*$
       - id: check-merge-conflict
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
     hooks:
       # Run the linter.
       - id: ruff
@@ -35,7 +35,7 @@ repos:
       - id: ruff-format
         exclude: ^(menuinst|tests)/_legacy/.*$
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
 exclude: ^menuinst/_vendor/.*$
