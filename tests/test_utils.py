@@ -5,7 +5,10 @@ Tests for specific functions in the utils package.
 from typing import TYPE_CHECKING
 
 import pytest
-from conftest import PLATFORM
+
+from menuinst.platforms.base import platform_key
+
+PLATFORM = platform_key()
 
 pytestmark = pytest.mark.skipif(
     PLATFORM != "win", reason="This file contains tests that are Windows only."
