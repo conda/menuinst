@@ -73,6 +73,9 @@ def test_existing_field_code_is_not_duplicated(desktop_entry, field_code):
     )
     assert entry["Exec"].count("%") == 1
     assert field_code in entry["Exec"]
+    for other in ("%f", "%F", "%u", "%U"):
+        if other != field_code:
+            assert other not in entry["Exec"]
     assert '"$@"' not in entry["Exec"]
 
 
