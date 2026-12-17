@@ -102,11 +102,11 @@ is "Launch Turtle (turtle)". This was the default behavior of `menuinst` version
 Each operating system has a slightly different way of associating a file type to a given shortcut.
 Unix systems have the notion of MIME types, while Windows relies more on file name extensions.
 
-- On Linux, use the `MimeType` option. Remember to add the `%f` (single file) or `%F` (several
-  files) placeholders to your command so the paths are passed adequately. Otherwise, your shortcut
-  might be deemed invalid and won't show up in "Open With" menus or similar UI elements of your
-  desktop. If you are defining a new MIME type, you must fill the `glob_patterns` field by mapping
-  the new MIME type to the file extensions you want to associate with it.
+- On Linux, use the `MimeType` option. The path of the opened file is passed as the last argument of
+  your command (`%f`). To pass it differently, add your own placeholder to the command, for example
+  `%F` (several files); `menuinst` then adds nothing. If you are defining a new MIME type, you must
+  fill the `glob_patterns` field by mapping the new MIME type to the file extensions you want to
+  associate with it.
 - On Windows, use `file_extensions`. Remember to add the `%1` or `%*` placeholders to your command
   so the path of the opened file(s) is passed adequately.
 - On macOS, use `CFBundleDocumentTypes`. Requires no placeholder. The opened document will be
@@ -149,8 +149,9 @@ Each operating system has a slightly different way of associating a URL protocol
 shortcut.
 
 - On Linux, you must use the `MimeType` option too. Use the `x-scheme-handler/your-protocol-here`
-  syntax. Remember to add the `%u` (single URL) or `%U` (several URLs) placeholders to your command
-  so the URLs are passed adequately.
+  syntax. The URL is passed as the last argument of your command (`%u`), unless the command already
+  contains a placeholder, for example `%U` (several URLs). If the shortcut also declares file types,
+  `%u` is used for both, so your application must accept local files as paths or `file://` URLs.
 - On Windows, use `url_protocols`. Remember to add the `%1` or `%*` placeholders to your command so
   the URLs are passed adequately.
 - On macOS, use `CFBundleURLTypes`. Requires no placeholders. See

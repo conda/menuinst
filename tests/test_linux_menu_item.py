@@ -51,28 +51,28 @@ def test_mime_type_adds_file_field_code(desktop_entry):
     assert entry["Exec"].endswith('"$@"\' name_placeholder %f')
 
 
-def test_url_scheme_handler_adds_url_field_code(desktop_entry):
-    entry = desktop_entry(
-        command=["echo", "hi"],
-        platforms={"linux": {"MimeType": ["x-scheme-handler/menuinst"]}},
-    )
+@pytest.mark.parametrize(
+    "mime_type",
+    (
+        pytest.param(["x-scheme-handler/menuinst"], id="url-only"),
+        pytest.param(["x-scheme-handler/menuinst", "application/x-menuinst"], id="url-first"),
+        pytest.param(["application/x-menuinst", "x-scheme-handler/menuinst"], id="file-first"),
+        pytest.param("application/x-menuinst;x-scheme-handler/menuinst;", id="string"),
+    ),
+)
+def test_url_scheme_handler_adds_url_field_code(desktop_entry, mime_type):
+    entry = desktop_entry(command=["echo", "hi"], platforms={"linux": {"MimeType": mime_type}})
     assert entry["Exec"].endswith('"$@"\' name_placeholder %u')
 
 
-def test_mixed_mime_types_add_file_field_code(desktop_entry):
+@pytest.mark.parametrize("field_code", ("%f", "%F", "%u", "%U"))
+def test_existing_field_code_is_not_duplicated(desktop_entry, field_code):
     entry = desktop_entry(
-        command=["echo", "hi"],
-        platforms={"linux": {"MimeType": ["x-scheme-handler/menuinst", "application/x-menuinst"]}},
+        command=["echo", field_code],
+        platforms={"linux": {"MimeType": ["application/x-menuinst", "x-scheme-handler/menuinst"]}},
     )
-    assert entry["Exec"].endswith('"$@"\' name_placeholder %f')
-
-
-def test_existing_field_code_is_not_duplicated(desktop_entry):
-    entry = desktop_entry(
-        command=["echo", "%f"],
-        platforms={"linux": {"MimeType": ["application/x-menuinst"]}},
-    )
-    assert entry["Exec"].count("%f") == 1
+    assert entry["Exec"].count("%") == 1
+    assert field_code in entry["Exec"]
     assert '"$@"' not in entry["Exec"]
 
 

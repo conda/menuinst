@@ -250,7 +250,10 @@ class LinuxMenuItem(MenuItem):
         mime_types = self.render_key("MimeType") or ()
         if not mime_types:
             return ""
-        if all(mime_type.startswith("x-scheme-handler/") for mime_type in mime_types):
+        if isinstance(mime_types, str):
+            mime_types = mime_types.split(";")
+        if any(mime_type.startswith("x-scheme-handler/") for mime_type in mime_types):
+            # `%f` cannot carry a URL, but `%u` can also carry a local file
             return "%u"
         return "%f"
 
