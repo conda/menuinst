@@ -1,19 +1,19 @@
 from __future__ import annotations
 
 import shutil
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
 from conda.base.context import context
-from conftest import DATA
 
 from menuinst.api import install, remove
 from menuinst.conda_plugin import conda_subcommands
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from conda.testing.fixtures import CondaCLIFixture, TmpEnvFixture
+
+DATA = Path(__file__).parent / "data"
 
 
 def test_subcommands_hook() -> None:
