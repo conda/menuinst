@@ -180,7 +180,7 @@ jobs:
           Path(environ["GITHUB_ENV"]).write_text(f"ANACONDA_ORG_LABEL={label}")
 
       - name: Create and upload canary build
-        uses: conda/actions/canary-release@a1d166f400edfdab4760d354644be1d36bf74f43 #v26.12.2
+        uses: conda/actions/canary-release@54b28d8881d43222449d098e55f04b40232ed554 #v26.12.3
         env:
           # Run conda-build in isolated activation to properly package conda
           _CONDA_BUILD_ISOLATED_ACTIVATION: 1
