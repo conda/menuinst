@@ -12,10 +12,23 @@ from tempfile import NamedTemporaryFile
 
 import pytest
 from conda.models.version import VersionOrder
-from conftest import BASE_PREFIX, DATA, PLATFORM
 
 from menuinst._schema import validate
 from menuinst.platforms import Menu, MenuItem
+from menuinst.platforms.base import platform_key
+
+DATA = Path(__file__).parent / "data"
+PLATFORM = platform_key()
+
+
+def base_prefix():
+    prefix = os.environ.get("CONDA_ROOT", os.environ.get("MAMBA_ROOT_PREFIX"))
+    if not prefix:
+        prefix = json.loads(check_output(["conda", "info", "--json"]))["root_prefix"]
+    return prefix
+
+
+BASE_PREFIX = base_prefix()
 
 ENV_VARS = {
     k: v

@@ -1,16 +1,14 @@
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 import pytest
-from conftest import DATA
 
 from menuinst.api import install, remove
 from menuinst.cli import main as menuinst_main
 
-if TYPE_CHECKING:
-    from pathlib import Path
+DATA = Path(__file__).parent / "data"
 
 
 def _setup_menu_directory(prefix: Path) -> dict[str, set[Path]]:

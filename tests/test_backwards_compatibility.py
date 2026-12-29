@@ -1,7 +1,10 @@
 import os
+from pathlib import Path
 
 import pytest
-from conftest import DATA, LEGACY
+
+DATA = Path(__file__).parent / "data"
+LEGACY = Path(__file__).parent / "_legacy"
 
 if os.name != "nt":
     pytest.skip("Windows only", allow_module_level=True)

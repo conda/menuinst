@@ -15,13 +15,16 @@ from typing import Iterable, Tuple
 from xml.etree import ElementTree
 
 import pytest
-from conftest import DATA, PLATFORM
 
 from menuinst.api import install, remove, remove_all
 from menuinst.platforms import Menu, MenuItem
+from menuinst.platforms.base import platform_key
 from menuinst.platforms.linux import LinuxMenu, LinuxMenuItem
 from menuinst.platforms.osx import _lsregister
 from menuinst.utils import DEFAULT_PREFIX, logged_run, slugify, user_is_admin
+
+DATA = Path(__file__).parent / "data"
+PLATFORM = platform_key()
 
 
 def _poll_for_file_contents(path, timeout=30):
